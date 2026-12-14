@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ollama-chat-lite tests</title>
+  <style>
+    body { font: 14px/1.5 ui-monospace, Consolas, monospace; margin: 24px; }
+    .pass { color: #15803d; } .fail { color: #b91c1c; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Test results</h1>
+  <p id="summary">Running...</p>
+  <ol id="results"></ol>
+  <script type="module">
+    import { cases } from "./cases.js";
+    const list = document.getElementById("results");
+    let failed = 0;
+    for (const [name, fn] of cases) {
+      const li = document.createElement("li");
+      try {
+        await fn();
+        li.className = "pass";
+        li.textContent = `PASS  ${name}`;
+      } catch (err) {
+        failed++;
+        li.className = "fail";
+        li.textContent = `FAIL  ${name}\n${err.message}`;
+      }
+      list.append(li);
+    }
+    const summary = document.getElementById("summary");
+    summary.textContent = `${cases.length - failed} passed, ${failed} failed`;
+    summary.className = failed ? "fail" : "pass";
+    document.title = failed ? "FAIL" : "PASS";
+  </script>
+</body>
+</html>

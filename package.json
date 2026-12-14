@@ -1,0 +1,11 @@
+{
+  "name": "ollama-chat-lite",
+  "version": "1.0.0",
+  "description": "A lightweight, private chat interface for local Ollama models.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/"
+  }
+}
