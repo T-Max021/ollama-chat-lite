@@ -11,7 +11,7 @@ Plain HTML, CSS and JavaScript modules: no framework, no build step, no backend,
 
 - Streaming responses with live Markdown rendering and copy buttons on code blocks
 - Model picker populated from your Ollama installation
-- Conversation history stored in the browser (localStorage), with rename-free automatic titles
+- Conversation history stored in the browser (localStorage), titled automatically from the first message
 - Stop generation at any point
 - System prompt and temperature settings
 - Export a conversation as Markdown
